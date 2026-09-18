@@ -1,10 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import timeGridPlugin from "@fullcalendar/timegrid";
-import interactionPlugin from "@fullcalendar/interaction";
-import allLocales from "@fullcalendar/core/locales-all";
-import type { DatesSetArg, EventClickArg, EventContentArg, EventInput, EventMountArg } from "@fullcalendar/core";
+import dayGridPlugin from "@fullcalendar/react/daygrid";
+import timeGridPlugin from "@fullcalendar/react/timegrid";
+import interactionPlugin from "@fullcalendar/react/interaction";
+import classicThemePlugin from "@fullcalendar/react/themes/classic";
+import allLocales from "@fullcalendar/react/locales-all";
+import type {
+  CalendarRef,
+  DatesSetInfo,
+  EventClickInfo,
+  EventDisplayInfo,
+  EventInput,
+  MountInfo,
+} from "@fullcalendar/react";
+
+import "@fullcalendar/react/skeleton.css";
+import "@fullcalendar/react/themes/classic/theme.css";
+import "@fullcalendar/react/themes/classic/palette.css";
 
 const browserLocale = typeof navigator !== "undefined" ? navigator.language : "en";
 
@@ -84,8 +96,7 @@ interface EventExtendedProps {
 }
 
 interface EventColors {
-  backgroundColor: string;
-  borderColor: string;
+  color: string;
 }
 
 function withPromo(
@@ -114,18 +125,17 @@ function withPromo(
 }
 
 const EVENT_COLORS = {
-  main: { backgroundColor: "var(--event-accent)", borderColor: "var(--event-accent-strong)" },
-  promo: { backgroundColor: "var(--event-accent-tint)", borderColor: "var(--event-accent)" },
+  main: { color: "var(--event-accent)" },
+  promo: { color: "var(--event-accent-tint)" },
 };
 
 const TOURNAMENT_COLORS = {
-  main: { backgroundColor: "var(--accent2)", borderColor: "var(--accent2-strong)" },
-  promo: { backgroundColor: "var(--accent2-tint)", borderColor: "var(--accent2)" },
+  main: { color: "var(--accent2)" },
+  promo: { color: "var(--accent2-tint)" },
 };
 
 const SPOTLIGHT_COLORS: EventColors = {
-  backgroundColor: "var(--spotlight-accent)",
-  borderColor: "var(--spotlight-accent-strong)",
+  color: "var(--spotlight-accent)",
 };
 
 const SOURCE_TYPES = ["event", "tournament", "spotlight"] as const;
@@ -137,7 +147,7 @@ const SOURCE_LABELS: Record<SourceType, string> = {
   spotlight: "Broadcast",
 };
 
-function renderEventContent(arg: EventContentArg) {
+function renderEventContent(arg: EventDisplayInfo) {
   const { source, enabled, isPromo, tag } = arg.event.extendedProps as EventExtendedProps;
   const classNames = ["event-pill"];
   if (source === "tournament") classNames.push("event-pill--tournament");
@@ -153,7 +163,7 @@ function renderEventContent(arg: EventContentArg) {
   );
 }
 
-function handleEventDidMount(arg: EventMountArg) {
+function handleEventDidMount(arg: MountInfo<EventDisplayInfo>) {
   const props = arg.event.extendedProps as EventExtendedProps;
   const lines = [arg.event.title];
 
@@ -179,7 +189,7 @@ function handleEventDidMount(arg: EventMountArg) {
 }
 
 export function App() {
-  const calendarRef = useRef<FullCalendar>(null);
+  const calendarRef = useRef<CalendarRef>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rawEvents, setRawEvents] = useState<EventInput[]>([]);
@@ -340,13 +350,13 @@ export function App() {
   }, []);
 
   const handleDatesSet = useCallback(
-    (arg: DatesSetArg) => {
+    (arg: DatesSetInfo) => {
       loadEvents(arg.start, arg.end);
     },
     [loadEvents],
   );
 
-  const handleEventClick = useCallback((arg: EventClickArg) => {
+  const handleEventClick = useCallback((arg: EventClickInfo) => {
     arg.jsEvent.preventDefault();
     const { manage } = arg.event.extendedProps as EventExtendedProps;
     if (manage) window.open(manage, "_blank", "noopener,noreferrer");
@@ -447,7 +457,7 @@ export function App() {
       <main className="app__main">
         <FullCalendar
           ref={calendarRef}
-          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, classicThemePlugin]}
           initialView="timeGridWeek"
           headerToolbar={{
             left: "prev,next today",
@@ -460,6 +470,17 @@ export function App() {
           nowIndicator
           dayMaxEvents={10}
           events={filteredEvents}
+          eventContrastColor="#ffffff"
+          headerToolbarClass="toolbar"
+          toolbarTitleClass="toolbar-title"
+          buttonClass="toolbar-btn"
+          dayHeaderInnerClass={(info) => `day-header-label${info.isToday ? " day-header-label--today" : ""}`}
+          slotHeaderInnerClass="slot-label"
+          moreLinkClass="more-link"
+          nowIndicatorLineClass="now-line"
+          dayCellTopContent={(info) => (
+            <span className={`day-number${info.isToday ? " day-number--today" : ""}`}>{info.dayNumberText}</span>
+          )}
           datesSet={handleDatesSet}
           eventContent={renderEventContent}
           eventDidMount={handleEventDidMount}

@@ -223,156 +223,110 @@ body {
   padding: 16px 20px 20px;
 }
 
-.app__main .fc {
+.app__main > div {
   height: 100%;
   font-family: var(--font-sans);
 
-  --fc-page-bg-color: var(--bg);
-  --fc-neutral-bg-color: var(--surface-2);
-  --fc-neutral-text-color: var(--text-muted);
-  --fc-border-color: var(--border);
-  --fc-today-bg-color: var(--accent-tint);
-  --fc-now-indicator-color: var(--danger);
-  --fc-event-bg-color: var(--accent);
-  --fc-event-border-color: var(--accent);
-  --fc-event-text-color: #ffffff;
-  --fc-list-event-hover-bg-color: var(--surface-2);
-  --fc-highlight-color: var(--accent-tint);
-  --fc-button-text-color: var(--text);
-  --fc-button-bg-color: var(--surface);
-  --fc-button-border-color: var(--border);
-  --fc-button-hover-bg-color: var(--surface-2);
-  --fc-button-hover-border-color: var(--border);
-  --fc-button-active-bg-color: var(--accent-tint);
-  --fc-button-active-border-color: var(--accent-tint);
+  --fc-classic-background: var(--bg);
+  --fc-classic-foreground: var(--text);
+  --fc-classic-muted-foreground: var(--text-muted);
+  --fc-classic-faint-foreground: var(--text-muted);
+  --fc-classic-border: var(--border);
+  --fc-classic-strong-border: var(--border);
+  --fc-classic-primary: var(--accent);
+  --fc-classic-primary-foreground: var(--accent-contrast);
+  --fc-classic-event: var(--accent);
+  --fc-classic-event-contrast: var(--accent-contrast);
+  --fc-classic-today: var(--accent-tint);
+  --fc-classic-now: var(--danger);
+  --fc-classic-highlight: var(--accent-tint);
+  --fc-classic-button: var(--surface);
+  --fc-classic-button-border: var(--border);
+  --fc-classic-button-strong: var(--surface-2);
+  --fc-classic-button-strong-border: var(--border);
+  --fc-classic-button-outline: var(--accent);
+  --fc-classic-button-foreground: var(--text);
 }
 
 /* Toolbar */
-.app__main .fc .fc-toolbar.fc-header-toolbar {
+.app__main > div .toolbar {
   margin-bottom: 14px;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.app__main .fc .fc-toolbar-title {
+.app__main > div .toolbar-title {
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--text);
 }
 
-.app__main .fc .fc-button {
+.app__main > div .toolbar-btn {
   text-transform: capitalize;
   font-weight: 500;
   font-size: 13px;
   padding: 6px 13px;
-  box-shadow: none !important;
-  border-radius: var(--radius);
   transition:
     background-color 0.12s ease,
     border-color 0.12s ease,
     color 0.12s ease;
 }
 
-.app__main .fc .fc-button:focus-visible {
+.app__main > div .toolbar-btn:focus-visible {
   outline: none;
   box-shadow:
     0 0 0 2px var(--bg),
-    0 0 0 4px var(--accent) !important;
-}
-
-.app__main .fc .fc-button-group .fc-button {
-  border-radius: 0;
-}
-
-.app__main .fc .fc-button-group .fc-button:first-child {
-  border-top-left-radius: var(--radius);
-  border-bottom-left-radius: var(--radius);
-}
-
-.app__main .fc .fc-button-group .fc-button:last-child {
-  border-top-right-radius: var(--radius);
-  border-bottom-right-radius: var(--radius);
-}
-
-.app__main .fc .fc-button-active {
-  color: var(--accent-strong) !important;
-  font-weight: 600;
-}
-
-.app__main .fc .fc-today-button:disabled {
-  opacity: 0.4;
+    0 0 0 4px var(--accent);
 }
 
 /* Grid */
-.app__main .fc .fc-col-header-cell-cushion {
+.app__main > div .day-header-label {
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  text-decoration: none;
-  padding: 8px 4px;
 }
 
-.app__main .fc .fc-daygrid-day-number {
-  color: var(--text);
-  font-size: 12px;
-  text-decoration: none;
-  padding: 6px;
+.app__main > div .day-header-label--today {
+  color: var(--accent-strong);
+  font-weight: 700;
 }
 
-.app__main .fc .fc-day-today .fc-daygrid-day-number {
+.app__main > div .day-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
+  min-width: 22px;
   height: 22px;
-  margin: 4px;
-  padding: 0;
-  border-radius: 50%;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.app__main > div .day-number--today {
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
 }
 
-.app__main .fc .fc-daygrid-day.fc-day-today {
-  background: var(--fc-today-bg-color);
-}
-
-.app__main .fc .fc-col-header-cell.fc-day-today {
-  background: var(--accent-tint);
-}
-
-.app__main .fc .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
-  color: var(--accent-strong);
-  font-weight: 700;
-}
-
-.app__main .fc .fc-timegrid-slot-label-cushion,
-.app__main .fc .fc-timegrid-axis-cushion {
+.app__main > div .slot-label {
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 11px;
 }
 
-.app__main .fc .fc-daygrid-more-link {
+.app__main > div .more-link {
   color: var(--accent-strong);
   font-size: 11px;
   font-weight: 500;
 }
 
-.app__main .fc .fc-timegrid-now-indicator-line {
+.app__main > div .now-line {
   border-top-width: 3px;
-  border-color: var(--danger);
   box-shadow: 0 0 4px rgba(217, 48, 37, 0.4);
-}
-
-.app__main .fc .fc-timegrid-now-indicator-arrow {
-  margin-top: -6px;
-  border-width: 6px 7px 6px 0;
-  border-color: var(--danger);
-  color: var(--danger);
 }
 
 /* Event pill */
